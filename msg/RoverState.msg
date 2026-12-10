@@ -4,7 +4,7 @@
 std_msgs/Header header        # stamp = まとめた時刻
 
 # 推定位置・方位
-float64 latitude              # 推定位置 [度]（/gps/filtered）
+float64 latitude              # 推定位置 [度]（/localization/gps/filtered）
 float64 longitude
 float64 map_x                 # map 座標 [m]（スタート地点が原点、東 +x・北 +y）
 float64 map_y
@@ -20,6 +20,6 @@ string gnss_fix_mode          # gnss_fix の診断の fix_mode（no_fix／gnss�
 uint8 gnss_diag_level         # 診断の重大度（diagnostic_msgs/DiagnosticStatus：0 OK／1 WARN／2 ERROR／3 STALE）
 
 # ミッション・電源・緊急停止
-string mission_status         # /mission/status
-float32 battery_voltage       # [V]（/drive/battery）
-bool estop_active             # 緊急停止中（/estop/active）
+string mission_status         # /navigation/mission/status
+float32 battery_voltage       # [V]（/wheel/battery）
+bool estop_active             # 緊急停止中（/wheel/estop）
